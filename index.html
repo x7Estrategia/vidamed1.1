@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MEDINTENSIVA - Medicina Hospitalar</title>
+  <meta http-equiv="Content-Security-Policy" content="img-src * data: blob: https://i.postimg.cc/;">
+
+  <!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://analytics-replic-production.up.railway.app/script.js" data-replic-site-id="medintensiva"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+html, body {
+      overflow-x: hidden !important;
+      width: 100% !important;
+      margin: 0 auto !important;
+    }
+section, header, footer, nav, div {
+      max-width: 100vw !important;
+    }
+body, p, span, li, a {
+      font-family: 'Poppins', sans-serif !important;
+font-weight: 400 !important;
+      line-height: 1.7 !important;
+      color: #333333 !important;
+    }
+h1,h2,h3,h4,h5,h6 {
+      font-family: 'Poppins', sans-serif !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.3px !important;
+    }
+
+/* Correção da galeria de fotos (Swiper) */
+.mySwiper {
+  width: 100%;
+overflow: visible !important;
+}
+
+.mySwiper .swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mySwiper img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+    /* Ajuste da logo e topo */
+    header {
+      background-color: #fff !important;
+      min-height: 180px !important;
+      position: relative !important;
+}
+  section#inicio {
+    padding-top: 0 !important;
+  }
+header .flex {
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 3.5rem !important;
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+    }
+header img {
+  height: 160px !important;
+  width: auto !important;
+  object-fit: contain !important;
+  transition: all 0.3s ease !important;
+    }
+
+    header .flex i {
+  font-size: 1.6rem !important;
+  color: #242E46 !important;
+}
+
+    header .flex span,
+    header .flex a {
+  font-size: 1.15rem !important;
+  font-weight: 500 !important;
+  color: #1e293b !important;
+    }
+    header a[href*="wa.me"] {
+  font-size: 1rem !important;
+  padding: 0.6rem 1.8rem !important;
+  border-radius: 9999px !important;
+    }
+/* Botão de Consulta – Corrigir contraste e visibilidade */
+    header a[href*="CONSULTA"],
+    header a[href*="consulta"],
+    header a.button-consulta {
+      color: #FFFFFF !important;           /* texto branco */
+      background-color: #1E293B !important; /* azul escuro atual */
+      font-weight: 600 !important;
+      letter-spacing: 0.5px !important;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25) !important;
+      text-shadow: 0 0 4px rgba(0,0,0,0.4) !important; /* leve brilho pra leitura */
+      transition: all 0.3s ease !important;
+    }
+
+    /* Efeito hover (passar o mouse) */
+    header a[href*="CONSULTA"]:hover,
+    header a[href*="consulta"]:hover {
+      background-color: #334155 !important;
+      transform: scale(1.05) !important;
+    }
+/* 🔧 Corrige cor apenas dos botões de ação (sem afetar navbar) */
+
+/* 🎨 Azul institucional padrão */
+:root {
+  --azul-padrao: #242E46;
+}
+
+/* 🔹 Botões "Saiba Mais" */
+button.text-blue-600 {
+  background-color: var(--azul-padrao) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  padding: 0.5rem 1.5rem !important;
+  transition: background 0.3s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+button.text-blue-600:hover {
+  background-color: #334155 !important;
+  transform: scale(1.03);
+}
+
+/* 🔹 Botão "Acessar o site da AMIB" */
+a[href*="amib.org.br"] {
+  background-color: var(--azul-padrao) !important;
+  color: #FFFFFF !important;
+  border-radius: 9999px !important;
+  padding: 0.75rem 2rem !important;
+  font-weight: 600 !important;
+  transition: background 0.3s ease !important;
+}
+a[href*="amib.org.br"]:hover {
+  background-color: #334155 !important;
+  transform: scale(1.03);
+}
+
+/* 🔹 Selos da seção "Tele UTI" */
+#tele-uti span {
+  background-color: var(--azul-padrao) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  border-radius: 9999px !important;
+  padding: 0.4rem 1.2rem !important;
+  font-size: 0.95rem !important;
+  letter-spacing: 0.3px !important;
+  display: inline-block !important;
+  transition: all 0.3s ease !important;
+}
+#tele-uti span:hover {
+  background-color: #334155 !important;
+  transform: scale(1.05);
+    }
+/* HERO com faixas brancas laterais */
+section#inicio {
+  background: #ffffff;
+  padding: 0;
+  width: 100%;
+  margin: 0;
+  position: relative;
+}
+.hero-bg {
+  background-image: url('https://i.postimg.cc/Dwsxh6Dv/Whats-App-Image-2025-09-30-at-16-10-55.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  width: calc(100% - 200px);
+  max-width: 1200px;
+  height: 600px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  box-shadow: 0 0 30px rgba(0,0,0,0.1);
+  overflow: hidden !important;
+}
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+}
+.hero-bg .container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+  width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.hero-bg h1 {
+  color: #ffffff;
+  font-weight: 700;
+  line-height: 1.3;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+@media (max-width: 1024px) {
+  .hero-bg {
+    width: calc(100% - 100px);
+    height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-bg {
+    width: calc(100% - 40px);
+    height: 400px;
+  }
+  
+  .hero-bg h1 {
+    font-size: 1.8rem;
+  }
+}
+/* ✅ Garante que a NAVBAR volte ao normal */
+nav a {
+  background: transparent !important;
+color: #1E293B !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  font-weight: 500 !important;
+    }
+    @media (max-width: 768px) {
+header img {
+  height: 90px !important;
+      }
+      header .flex {
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 2.5rem !important;
+  padding-top: 1rem !important;
+  padding-bottom: 1rem !important;
+      }
+header img {
+  height: 80px !important;
+  width: auto !important;
+      }
+      header a.button-consulta {
+  padding: 0.6rem 1.6rem !important;
+  font-size: 0.9rem !important;
+      }
+      header .flex span,
+      header .flex a {
+  font-size: 1rem !important;
+      }
+    }
+.service-card{ transition:.3s }
+    .service-card:hover{ transform:translateY(-5px); box-shadow:0 10px 25px -5px rgba(0,0,0,.1) }
+.testimonial-card{ transition:.3s }
+    .testimonial-card:hover{ transform:translateY(-3px) }
+    .section-padding{ padding:5rem 0 }
+    @media (max-width:768px){ .section-padding{ padding:3rem 0 } }
+    /* Swiper custom styles */
+    .mySwiper {
+      width: 100%;
+    }
+.mySwiper img {
+      width: 100%;
+      height: auto;
+      max-height: 400px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+.swiper-button-next, .swiper-button-prev {
+      color: #242E46 !important;
+    }
+    .swiper-pagination-bullet {
+      background-color: #242E46 !important;
+    }
+    /* compensar header fixo */
+    section{ scroll-margin-top: 120px }
+@media (max-width: 768px) {
+      footer .flex {
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+      }
+      footer img {
+        display: block !important;
+        margin: 0 auto 1.5rem auto !important;
+      }
+    }
+    @media (max-width: 768px) {
+      header {
+        position: relative !important;
+      }
+      section#inicio {
+        padding-top: 0 !important;
+margin-top: 0 !important;
+      }
+    }
+</style>
+</head>
+<body class="bg-gray-50">
+  <!-- HEADER FIXO -->
+  <header class="w-full z-50">
+<!-- Topbar -->
+    <div class="bg-white shadow-md">
+<div class="container mx-auto px-4">
+        <div class="flex items-center justify-center py-3">
+          <!-- LOGO ampla e destacada -->
+          <img 
+  src="https://i.postimg.cc/DwhM8qFN/Logo-MEDIntensiva-Cuidados-Hospitalares.png" 
+  alt="MEDINTENSIVA - Atendimento Médico Hospitalar" 
+  class="hover:scale-105 transition-transform duration-300"
+/>
+<!-- Contato -->
+<div class="hidden md:flex items-center space-x-6 text-base">
+            <span class="flex items-center">
+              <i class="fas fa-envelope mr-3 text-[#242E46] text-xl"></i>
+              <span class="font-medium">contato@medintensiva.com.br</span>
+            </span>
+            <span class="flex items-center">
+              <i class="fas fa-phone mr-3 text-[#242E46] text-xl"></i>
+              <span class="font-medium">(84) 98116-6111</span>
+            </span>
+          </div>
+          <!-- Botão Consulta (WhatsApp) menor -->
+          <a href="https://wa.me/5584981166111" class="button-consulta hovered-element">
+            CONSULTA
+          </a>
+</div>
+      </div>
+    </div>
+<!-- NAVBAR mais fina -->
+    <nav class="bg-slate-100 shadow-sm">
+<div class="container mx-auto px-4">
+        <div class="hidden md:flex items-center justify-center gap-6 py-2">
+          <a href="#inicio" class="text-slate-700 hover:text-blue-600 text-sm font-medium">Início</a>
+          <a href="#nossa-historia" class="text-slate-700 hover:text-blue-600 text-sm font-medium">Nossa História</a>
+          <a href="#nosso-profissional" class="text-slate-700 hover:text-blue-600 text-sm font-medium">Nosso Profissional</a>
+          <a href="#areas-atuacao" class="text-slate-700 hover:text-blue-600 text-sm font-medium">Áreas de Atuação</a>
+          <a href="#galeria-fotos" class="text-slate-700 hover:text-blue-600 text-sm font-medium">Galeria de Fotos</a>
+          <a href="#galeria-videos" class="text-slate-700 hover:text-blue-600 text-sm font-medium">Galeria de Vídeos</a>
+          <a href="#tele-uti" class="text-slate-700 hover:text-blue-600 text-sm font-medium">Tele UTI</a>
+<a href="#depoimentos" class="text-slate-700 hover:text-blue-600 text-sm font-medium">Depoimentos</a>
+          <a href="#noticias" class="text-slate-700 hover:text-blue-600 text-sm font-medium">Notícias</a>
+</div>
+      </div>
+    </nav>
+  </header>
+  <!-- HERO -->
+  <section id="inicio" class="pt-0 -mt-20 w-full overflow-hidden">
+    <div class="hero-bg w-full">
+<div class="container mx-auto px-0">
+        <h1 class="text-2xl md:text-4xl lg:text-5xl font-bold mb-6 leading-tight aos-init aos-animate hovered-element" data-aos="fade-up">
+          <div class="text-white w-full text-center text-3xl md:text-4xl lg:text-[3rem] leading-tight px-4">Medintensiva Atendimento Médico Hospitalar</div>
+          <div class="text-white w-full text-center text-2xl md:text-3xl lg:text-4xl leading-tight mt-2 md:mt-2">Cuidado certo, na hora certa!</div>
+</h1>
+<div class="flex flex-col sm:flex-row gap-4 justify-center aos-init aos-animate" data-aos="fade-up" data-aos-delay="400">
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- Nossa História -->
+  <section id="nossa-historia" class="section-padding bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-800">Nossa História</h2>
+      <div class="flex flex-col md:flex-row items-center gap-8">
+        <div class="md:w-1/2" data-aos="fade-right">
+          <img src="https://i.postimg.cc/Bn0ZPykt/Whats-App-Image-2025-10-13-at-09-36-37-3.jpg" alt="Nossa História" class="rounded-lg shadow-lg w-full object-cover">
+        </div>
+<div class="md:w-1/2" data-aos="fade-left">
+          <p class="text-lg text-slate-700 leading-relaxed">
+  A trajetória do médico intensivista <strong>João Marcelo Fernandes</strong> é marcada por propósito e sensibilidade. 
+  Formado em Salvador/BA, iniciou sua atuação nas UTIs de Mossoró, onde rapidamente percebeu algo essencial: 
+  o paciente crítico não pode ser visto apenas por seus sintomas — ele precisa de um olhar completo, humano e multidisciplinar.
+  <br><br>
+  Foi dessa percepção que surgiu sua proposta: oferecer um acompanhamento médico personalizado, 
+  reunindo profissionais de diversas especialidades para cuidar de pacientes de alta complexidade com excelência e empatia.
+  <br><br>
+  Com o tempo, <strong>Dr. João Marcelo</strong> foi conquistando espaço e reconhecimento no cenário médico local. 
+  Tornou-se coordenador de Unidades de Terapia Intensiva, professor universitário, parecerista e gestor de equipes médicas 
+  dedicadas ao acompanhamento particular de pacientes internados. Sua atuação passou a ser referência em ética, competência e acolhimento.
+  <br><br>
+  Diante da confiança depositada por tantas famílias, nasceu a vontade de formalizar esse cuidado. 
+  Assim surgiu a <strong>MEDINTENSIVA Atendimento Médico Hospitalar</strong> — uma empresa construída sobre a base da confiança, 
+  da escuta e da medicina que respeita a vida em todas as suas fases.
+  <br><br>
+  Hoje, a <strong>MEDINTENSIVA Atendimento Médico Hospitalar</strong> é referência em medicina hospitalar personalizada, 
+  com atuação consolidada em Mossoró e região, e sede localizada na Rua Dr. João Marcelino, nº 665 – Bairro Santo Antônio — Mossoró/RN.
+</p>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nosso Profissional -->
+  <section id="nosso-profissional" class="section-padding bg-gray-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-800">Nosso Profissional</h2>
+      <div class="flex flex-col md:flex-row items-center gap-8">
+        <div class="md:w-1/2" data-aos="fade-right">
+          <img src="https://i.postimg.cc/gJDFSW-4X/Whats-App-Image-2025-09-05-at-14-16-43-1.jpg" alt="Dr. João Marcelo Fernandes" class="rounded-lg shadow-lg w-full">
+        </div>
+        <div class="md:w-1/2" data-aos="fade-left">
+          <h3 class="text-2xl font-semibold text-slate-800 mb-4">Dr. João Marcelo Fernandes</h3>
+          <p class="text-lg text-slate-700 leading-relaxed">
+            Uma vida dedicada ao cuidado intensivo e humano.
+            <br><br>
+            Natural de Mossoró/RN, Dr. João Marcelo Fernandes desde cedo demonstrou interesse pela ciência e pelo cuidado com o outro. Na sua trajetória cursou três faculdades na área de saúde, Fisioterapia pela Universidade Estadual da Paraiba UEPB, Enfermagem pela Unesc e Medicina pela Unifacisa, atuando nas três áreas em períodos distintos.
+            <br><br>
+            Posteriormente optou por realizar formação em Medicina Intensiva por paixão pelo paciente crítico e pela união das formações realizadas. Morou em Salvador (BA) durante esse período, onde estudou no Hospital da Cidade e atuou em diversos hospitais da capital baiana. Posteriormente, cursou Pós-Graduação em Cuidados Paliativos no Hospital Sírio-Libanês (SP). Atualmente, está concluindo o Mestrado no Instituto do Câncer do Ceará (ICC).
+            <br><br>
+            Diante das demandas do contexto hospitalar, busca constante qualificação na área de gestão, atualmente cursando MBA em Gestão em Saúde pela Fundação Getulio Vargas (FGV). Fundador da MEDINTENSIVA, o Dr. João Marcelo idealizou a empresa com o propósito de oferecer excelência em atendimento médico-hospitalar nas regiões do interior do Rio Grande do Norte, conectando equipes médicas experientes às reais necessidades da população local.
+<br><br>
+            Mais do que um médico, é um profissional que acredita na escuta, no respeito e na dignidade de cada paciente. Para ele, a medicina vai além da técnica — é também acolhimento e humanidade.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Áreas de Atuação -->
+  <section id="areas-atuacao" class="section-padding bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-800">Áreas de Atuação</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 2 -->
+<div class="service-card bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="100">
+          <div class="w-16 h-16 rounded-lg flex items-center justify-center mb-4" style="background-color: #242E46;">
+            <i class="fas fa-heart text-white text-2xl"></i>
+          </div>
+<h3 class="text-xl font-semibold text-slate-800 mb-4">Cuidados Paliativos</h3>
+<p class="text-slate-600 mb-4">Atendimento especializado com sensibilidade, ética e excelência para pacientes em situações complexas.</p>
+          <button onclick="toggleService('service2')" class="text-blue-600 font-medium flex items-center">
+            Saiba Mais <i class="fas fa-chevron-down ml-2"></i>
+          </button>
+<div id="service2" class="hidden mt-4 text-slate-700">
+            <p>O médico intensivista Dr. João Marcelo Fernandes, responsável pela MEDINTENSIVA Atendimento Médico Hospitalar, é especialista em Cuidados Paliativos, com formação e pós-graduação realizada no renomado Hospital Sírio-Libanês. Com ampla experiência na área, o Dr. João Marcelo atua diretamente no acompanhamento de pacientes hospitalizados, oferecendo pareceres médicos especializados e conduzindo o cuidado paliativo com sensibilidade, ética e excelência.
+            Por meio da MEDINTENSIVA Atendimento Médico Hospitalar, ele presta esse serviço de forma personalizada, promovendo conforto, dignidade e qualidade de vida aos pacientes em situações clínicas complexas. As visitas são realizadas conforme a necessidade de cada caso, sempre em diálogo com a equipe assistencial do hospital e com os familiares, garantindo uma abordagem integrada e humanizada.
+            A atuação do Dr. João Marcelo Fernandes reflete o compromisso da MEDINTENSIVA Atendimento Médico Hospitalar em oferecer suporte médico qualificado, especialmente nos momentos mais delicados da jornada de saúde.</p>
+          </div>
+        </div>
+        <!-- 3 -->
+<div class="service-card bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="200">
+          <div class="w-16 h-16 rounded-lg flex items-center justify-center mb-4" style="background-color: #242E46;">
+            <i class="fas fa-video text-white text-2xl"></i>
+          </div>
+<h3 class="text-xl font-semibold text-slate-800 mb-4">Teleconsulta</h3>
+<p class="text-slate-600 mb-4">Atendimento médico especializado à distância, com praticidade, segurança e documentação digital.</p>
+          <button onclick="toggleService('service3')" class="text-blue-600 font-medium flex items-center">
+            Saiba Mais <i class="fas fa-chevron-down ml-2"></i>
+          </button>
+<div id="service3" class="hidden mt-4 text-slate-700">
+            <p>A MEDINTENSIVA Atendimento Médico Hospitalar oferece o serviço de teleconsulta, uma alternativa prática e segura para quem busca atendimento médico especializado sem sair de casa. Por meio da telemedicina, você pode ser avaliado pelo Dr. João Marcelo Fernandes diretamente do conforto do seu lar, com toda a atenção e cuidado que sua saúde merece.
+            É possível agendar previamente sua teleconsulta de forma simples e rápida, garantindo organização e pontualidade no atendimento. Após a avaliação, o paciente recebe toda a documentação necessária, como receita médica, atestado, relatório clínico e demais orientações — tudo de forma digital e com validade legal.
+            Esse serviço é ideal para quem precisa de acompanhamento médico contínuo, segunda opinião, orientação sobre exames ou condutas, ou mesmo para situações em que o deslocamento até o hospital não é viável.
+            A MEDINTENSIVA Atendimento Médico Hospitalar reafirma seu compromisso com a qualidade, humanização e acessibilidade no cuidado à saúde, oferecendo soluções modernas e eficazes para atender você e sua família com excelência.</p>
+          </div>
+        </div>
+        <!-- 4 -->
+        <div class="service-card bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="300">
+          <div class="w-16 h-16 rounded-lg flex items-center justify-center mb-4" style="background-color: #242E46;">
+            <i class="fas fa-graduation-cap text-white text-2xl"></i>
+          </div>
+<h3 class="text-xl font-semibold text-slate-800 mb-4">Cursos</h3>
+<p class="text-slate-600 mb-4">Capacitação médica com excelência para profissionais e estudantes da área da saúde com Dr. João Marcelo Fernandes.</p>
+<button onclick="toggleService('service4')" class="text-blue-600 font-medium flex items-center">
+            Saiba Mais <i class="fas fa-chevron-down ml-2"></i>
+          </button>
+<div id="service4" class="hidden mt-4 text-slate-700">
+  <p>
+    <strong>Cursos com Dr. João Marcelo Fernandes – Médico Intensivista e Professor Universitário</strong><br><br>
+    A MEDINTENSIVA Atendimento Médico Hospitalar, em seu compromisso com a formação contínua e qualificada 
+    de profissionais <em>e estudantes</em> da área da saúde, está desenvolvendo uma série de cursos especializados 
+    sob a coordenação do Dr. João Marcelo, que possui ampla experiência em cuidados hospitalares e ensino médico.
+    <br><br>
+    Os cursos têm como objetivo oferecer conteúdo técnico, atualizado e voltado para a prática clínica, 
+    com foco na segurança do paciente, na tomada de decisão e no domínio de habilidades essenciais à atuação hospitalar.
+    <br><br>
+    <strong>Acesso Venoso Central</strong> — voltado para médicos, profissionais da saúde e estudantes que desejam 
+    aprofundar seus conhecimentos na realização de acesso venoso central, com abordagem teórica e prática, 
+    técnicas guiadas por ultrassom, prevenção de complicações e protocolos atualizados.
+    <br><br>
+    <strong>Procedimentos Invasivos</strong> — capacitação completa em procedimentos como punção de cavidade, 
+    drenagem torácica e passagem de sonda nasoenteral, enfatizando a execução segura, os critérios clínicos 
+    de indicação e o manejo pós-procedimento.
+    <br><br>
+    <strong>Emergências Clínicas</strong> — treinamento intensivo para o reconhecimento e manejo das principais 
+    emergências clínicas em ambiente hospitalar, incluindo parada cardiorrespiratória, choque séptico e insuficiência respiratória aguda.
+    <br><br>
+    Todos os cursos são oferecidos com certificação, material didático completo e possibilidade de participação 
+    presencial ou híbrida, com datas e locais a serem divulgados em breve.
+    <br><br>
+    A MEDINTENSIVA reafirma seu compromisso com a excelência técnica, a humanização do cuidado 
+    e o desenvolvimento profissional contínuo, contribuindo para uma assistência médica mais segura, eficaz e qualificada.
+  </p>
+</div>
+</div>
+        <!-- 5 -->
+        <div class="service-card bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="400">
+          <div class="w-16 h-16 rounded-lg flex items-center justify-center mb-4" style="background-color: #242E46;">
+            <i class="fas fa-laptop-medical text-white text-2xl"></i>
+          </div>
+<h3 class="text-xl font-semibold text-slate-800 mb-4">Tele-UTI</h3>
+<p class="text-slate-600 mb-4">Monitoramento remoto especializado para UTIs com suporte à decisão clínica e integração com equipe local.</p>
+          <button onclick="toggleService('service5')" class="text-blue-600 font-medium flex items-center">
+            Saiba Mais <i class="fas fa-chevron-down ml-2"></i>
+          </button>
+<div id="service5" class="hidden mt-4 text-slate-700">
+            <h3 class="text-xl font-semibold text-slate-800 mb-2">Como funciona a Tele-UTI MEDINTENSIVA?</h3>
+            <p>A MEDINTENSIVA Atendimento Médico Hospitalar oferece o serviço de Tele-UTI, uma solução moderna em telemedicina que proporciona suporte médico e multiprofissional especializado a pacientes internados em unidades de terapia intensiva (UTIs), de forma totalmente remota.
+            Essa modalidade é ideal para hospitais que necessitam de apoio técnico qualificado, sem a necessidade de transferência de pacientes, garantindo continuidade do cuidado no próprio ambiente hospitalar.</p>
+            
+            <h3 class="text-xl font-semibold text-slate-800 mb-2 mt-4">Benefícios da Tele-UTI MEDINTENSIVA:</h3>
+            <ul class="list-disc pl-5 mt-2 space-y-1">
+              <li>Redução de custos operacionais, com melhoria significativa na qualidade do atendimento e nos desfechos clínicos.</li>
+              <li>Monitoramento horizontal dos pacientes, com geração de indicadores de desempenho e segurança assistencial.</li>
+              <li>Acesso imediato a especialistas, sem necessidade de deslocamento ou transferência, mantendo o paciente no ambiente hospitalar de origem.</li>
+              <li>Capacitação da equipe local, com desenvolvimento técnico e melhor aproveitamento dos recursos humanos e materiais disponíveis.</li>
+            </ul>
+          </div>
+</div>
+        <!-- 6 -->
+        <div class="service-card bg-white rounded-xl shadow-md p-6 flex flex-col items-center text-center" data-aos="fade-up" data-aos-delay="500">
+          <div class="w-16 h-16 rounded-lg flex items-center justify-center mb-4" style="background-color: #242E46;">
+            <i class="fas fa-clipboard-list text-white text-2xl"></i>
+          </div>
+<h3 class="text-xl font-semibold text-slate-800 mb-4">Gestão de UTI</h3>
+<p class="text-slate-600 mb-4">Gestão especializada de unidades de terapia intensiva com foco em segurança, eficiência e qualidade assistencial.</p>
+          <button onclick="toggleService('service6')" class="text-blue-600 font-medium flex items-center">
+            Saiba Mais <i class="fas fa-chevron-down ml-2"></i>
+          </button>
+<div id="service6" class="hidden mt-4 text-slate-700">
+            <h3 class="text-xl font-semibold text-slate-800 mb-2">Na MEDINTENSIVA Atendimento Médico Hospitalar</h3>
+            <p>Entendemos que a gestão de unidades de terapia intensiva (UTI) vai muito além da administração convencional. Trata-se de um processo altamente especializado que envolve o planejamento, organização e controle de recursos humanos, materiais e estruturais, com o objetivo de garantir segurança, eficiência e qualidade assistencial para pacientes em estado crítico.
+            A gestão eficaz da UTI exige visão estratégica, tomada de decisão imediata e colaboração multidisciplinar, considerando a complexidade do ambiente e a necessidade de respostas rápidas e precisas. Para isso, são utilizados indicadores de desempenho, protocolos clínicos atualizados e ferramentas de monitoramento contínuo.</p>
+            
+            <h3 class="text-xl font-semibold text-slate-800 mb-2 mt-4">Objetivos da Gestão em UTI</h3>
+            <ul class="list-disc pl-5 mt-2 space-y-1">
+              <li><strong>Assegurar qualidade e segurança ao paciente crítico:</strong> Por meio da aplicação rigorosa de protocolos assistenciais, monitoramento constante e decisões clínicas ágeis, buscamos preservar a vida com responsabilidade e precisão.</li>
+              <li><strong>Otimizar o uso de recursos:</strong> A gestão eficiente de equipes, equipamentos e insumos é essencial para garantir o funcionamento pleno da unidade, evitando desperdícios e promovendo sustentabilidade operacional.</li>
+              <li><strong>Melhorar os resultados clínicos:</strong> A análise de indicadores específicos permite avaliar a efetividade dos cuidados prestados e implementar melhorias contínuas nos processos assistenciais.</li>
+              <li><strong>Garantir conformidade com normas e legislações:</strong> Todo o planejamento é alinhado às diretrizes legais e regulatórias vigentes, assegurando a integridade institucional e a segurança dos pacientes e profissionais.</li>
+            </ul>
+            
+            <h3 class="text-xl font-semibold text-slate-800 mb-2 mt-4">Componentes da Gestão em UTI</h3>
+            <ul class="list-disc pl-5 mt-2 space-y-1">
+              <li>Gestão de Recursos Humanos: Gerenciamento da equipe multiprofissional, capacitação técnica, treinamentos regulares e suporte emocional aos profissionais.</li>
+              <li>Gestão de Recursos Materiais: Controle rigoroso de equipamentos, medicamentos e suprimentos.</li>
+              <li>Gestão Estrutural: Planejamento físico da unidade, disposição dos leitos, fluxo de atendimento e infraestrutura adequada.</li>
+              <li>Gestão de Processos e Protocolos: Adoção de protocolos clínicos baseados em evidências e práticas de segurança do paciente.</li>
+            </ul>
+            
+            <h3 class="text-xl font-semibold text-slate-800 mb-2 mt-4">Características Essenciais da Gestão em UTI</h3>
+            <ul class="list-disc pl-5 mt-2 space-y-1">
+              <li>Decisão clínica imediata</li>
+              <li>Cooperação multidisciplinar</li>
+              <li>Monitoramento e indicadores de desempenho</li>
+              <li>Inovação e criatividade</li>
+            </ul>
+            
+            <p class="mt-4">Na MEDINTENSIVA Atendimento Médico Hospitalar, a gestão de UTI é conduzida com base em princípios técnicos, protocolos clínicos atualizados e indicadores de desempenho assistencial. O foco está na organização eficiente dos processos, na segurança do paciente crítico e na integração multiprofissional, respeitando as diretrizes legais e operacionais que regem o ambiente intensivo. Essa abordagem permite decisões clínicas mais precisas, otimização de recursos e melhoria contínua dos resultados, contribuindo para uma assistência intensiva mais segura, estruturada e alinhada às melhores práticas da medicina hospitalar.</p>
+          </div>
+</div>
+      </div>
+    </div>
+  </section>
+<!-- Galeria de Vídeos -->
+<section id="galeria-videos" class="section-padding bg-gray-50">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-800">Galeria de Vídeos</h2>
+      <div class="flex flex-col lg:flex-row gap-8">
+        <div class="lg:w-2/3" data-aos="fade-right">
+          <div class="aspect-w-16 aspect-h-9">
+            <iframe src="https://www.youtube.com/embed/Lir_g6nIf1Y?" class="w-full h-96 rounded-lg shadow-lg" frameborder="0" allowfullscreen></iframe>
+          </div>
+        </div>
+        <div class="lg:w-1/3 flex flex-col gap-6" data-aos="fade-left">
+          <div class="bg-white rounded-xl shadow-md p-6 h-full flex flex-col justify-center items-center text-center">
+            <i class="fas fa-video text-4xl mb-4 rounded-lg p-2 text-white" style="background-color: #242E46;"></i>
+<h3 class="text-xl font-semibold text-slate-800 mb-2">Novos vídeos em breve</h3>
+            <p class="text-slate-600">Estamos preparando conteúdo exclusivo para você.</p>
+          </div>
+</div>
+      </div>
+    </div>
+</section>
+  <!-- Galeria de Fotos -->
+  <section id="galeria-fotos" class="section-padding bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-800">Galeria de Fotos</h2>
+
+      <!-- Grid de Imagens -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="overflow-hidden rounded-lg">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://i.postimg.cc/MH12WZWD/Whats-App-Image-2025-10-13-at-09-39-17.jpg" alt="Com Dr. Rodrigo Brandão" class="w-full h-auto object-cover">
+          <p class="text-center mt-2 text-sm text-gray-600">Com Dr. Rodrigo Brandão, na Brandão Academy, em SP, em curso de aperfeiçoamento</p>
+        </div>
+        <div class="overflow-hidden rounded-lg">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://i.postimg.cc/PJ1stftQ/Whats-App-Image-2025-10-13-at-09-39-39.jpg" alt="Bate-papo com Dr. Rodrigo Brandão" class="w-full h-auto object-cover">
+          <p class="text-center mt-2 text-sm text-gray-600">Bate-papo com Dr. Rodrigo Brandão sobre medicina de emergência</p>
+        </div>
+        <div class="overflow-hidden rounded-lg">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://i.postimg.cc/MH12WZWr/Whats-App-Image-2025-10-13-at-09-36-36-1.jpg" alt="Pós-graduação no Sírio Libanês" class="w-full h-auto object-cover">
+          <p class="text-center mt-2 text-sm text-gray-600">Pós-graduação em cuidados paliativos no Sírio Libanês com o Dr. Daniel Forte</p>
+        </div>
+        <div class="overflow-hidden rounded-lg">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://i.postimg.cc/hvVWS4SZ/Whats-App-Image-2025-10-13-at-09-36-36-2.jpg" alt="Solenidade de colação de grau" class="w-full h-auto object-cover">
+          <p class="text-center mt-2 text-sm text-gray-600">Solenidade de colação de grau ao lado de colegas médicos/professores</p>
+        </div>
+        <div class="overflow-hidden rounded-lg">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://i.postimg.cc/J0jV171x/Whats-App-Image-2025-10-13-at-09-36-37-1.jpg" alt="Com equipe da Hapvida Mossoró" class="w-full h-auto object-cover">
+          <p class="text-center mt-2 text-sm text-gray-600">Com equipe da Hapvida Mossoró</p>
+        </div>
+        <div class="overflow-hidden rounded-lg">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://i.postimg.cc/nrqbHVHP/Whats-App-Image-2025-10-13-at-09-36-36.jpg" alt="Residência médica com Dr. Dimitri Gusmão" class="w-full h-auto object-cover">
+          <p class="text-center mt-2 text-sm text-gray-600">Residência médica com Dr. Dimitri Gusmão</p>
+        </div>
+        <div class="overflow-hidden rounded-lg">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://i.postimg.cc/Fz059F9y/Whats-App-Image-2025-10-13-at-11-44-26.jpg" alt="Residência Médica" class="w-full h-auto object-cover">
+          <p class="text-center mt-2 text-sm text-gray-600">Residência Médica</p>
+        </div>
+        <div class="overflow-hidden rounded-lg">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://i.postimg.cc/xCwVDNS5/Whats-App-Image-2025-10-13-at-11-44-27-2.jpg" alt="Residência Médica" class="w-full h-auto object-cover">
+          <p class="text-center mt-2 text-sm text-gray-600">Residência Médica</p>
+        </div>
+        <div class="overflow-hidden rounded-lg">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://i.postimg.cc/vBJwFxd5/Whats-App-Image-2025-10-13-at-11-44-27-3.jpg" alt="Residência Médica" class="w-full h-auto object-cover">
+          <p class="text-center mt-2 text-sm text-gray-600">Residência Médica</p>
+        </div>
+        <div class="overflow-hidden rounded-lg">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://i.postimg.cc/RFkx5JzR/Whats-App-Image-2025-10-13-at-11-44-28.jpg" alt="Residência Médica" class="w-full h-auto object-cover">
+          <p class="text-center mt-2 text-sm text-gray-600">Residência Médica</p>
+        </div>
+        <div class="overflow-hidden rounded-lg">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://i.postimg.cc/wvCY8RdX/Whats-App-Image-2025-10-13-at-11-44-28-1.jpg" alt="Residência Médica" class="w-full h-auto object-cover">
+          <p class="text-center mt-2 text-sm text-gray-600">Residência Médica</p>
+        </div>
+        <div class="overflow-hidden rounded-lg">
+          <img loading="lazy" referrerpolicy="no-referrer" src="https://i.postimg.cc/fLGQnShX/Whats-App-Image-2025-10-13-at-11-44-28-2.jpg" alt="Residência Médica" class="w-full h-auto object-cover">
+          <p class="text-center mt-2 text-sm text-gray-600">Residência Médica</p>
+        </div>
+</div>
+    </div>
+  </section>
+  <!-- Depoimentos -->
+  <section id="depoimentos" class="section-padding bg-gray-50">
+<div class="container mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-slate-800">Depoimentos</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 1 -->
+        <div class="testimonial-card bg-white rounded-xl shadow-md p-6" data-aos="fade-up">
+          <div class="flex items-start mb-4">
+            <img src="https://i.postimg.cc/pybv3xvh/FOTO-IZABEL.jpg" alt="Izabel Trindade" class="w-16 h-16 rounded-full object-cover mr-4">
+            <div>
+              <h3 class="text-lg font-semibold text-slate-800">Izabel Trindade</h3>
+              <p class="text-slate-600">Cliente MEDINTENSIVA Atendimento Médico Hospitalar</p>
+            </div>
+          </div>
+          <p class="text-slate-700 italic">"Agradecemos todo o suporte que nos foi oportunizado durante o quadro de saúde da minha mãe — quadro esse difícil, mas que, com o atendimento humanizado da MEDINTENSIVA e do Dr. João Marcelo, conseguimos vencê-lo. Toda a nossa gratidão e, por que não dizer, admiração, apreço e confiança ao Dr. João Marcelo, que, mesmo diante do quadro difícil, sempre nos transmitia leveza em todos os momentos."</p>
+        </div>
+
+        <!-- 2 -->
+        <div class="testimonial-card bg-white rounded-xl shadow-md p-6" data-aos="fade-up" data-aos-delay="100">
+          <div class="flex items-start mb-4">
+            <img src="https://i.postimg.cc/1ztzGm3s/Whats-App-Image-2025-09-16-at-09-27-20.jpg" alt="Priscila Nunes" class="w-16 h-16 rounded-full object-cover mr-4">
+            <div>
+              <h3 class="text-lg font-semibold text-slate-800">Priscila Nunes</h3>
+              <p class="text-slate-600">Acadêmica de Medicina — Aluna do Dr. João Marcelo</p>
+            </div>
+          </div>
+          <p class="text-slate-700 italic">"Tive a oportunidade de ser acompanhada pelo Dr. João Marcelo e gostaria de registrar minha plena gratidão por todos os ensinamentos compartilhados. Um profissional com elevado grau de competência técnica, associada a uma postura ética, atenciosa e acolhedora. Tem clareza e precisão nas explicações, além de escuta ativa e disponibilidade para sanar todas as dúvidas, transmitindo segurança e confiança quanto ao diagnóstico e às condutas indicadas. Ressalto ainda a humanização no cuidado, aspecto que considero fundamental no exercício da medicina. É um excelente profissional!"</p>
+        </div>
+
+        <!-- 3 -->
+        <div class="testimonial-card bg-white rounded-xl shadow-md p-6" data-aos="fade-up" data-aos-delay="200">
+          <div class="flex items-start mb-4">
+            <img src="https://i.postimg.cc/65MJdd24/Whats-App-Image-2025-09-16-at-09-28-00.jpg" alt="Talles Diego" class="w-16 h-16 rounded-full object-cover mr-4">
+            <div>
+              <h3 class="text-lg font-semibold text-slate-800">Talles Diego</h3>
+              <p class="text-slate-600">Cliente MEDINTENSIVA Atendimento Médico Hospitalar</p>
+            </div>
+          </div>
+          <p class="text-slate-700 italic">"Precisei e usei os serviços da MEDINTENSIVA, na pessoa do Dr. João Marcelo, no qual fomos super bem atendidos, tanto na parte do atendimento pessoal quanto no atendimento clínico, que nos direcionou para outros profissionais que, de imediato, nos atenderam também, numa excelência inexplicável. Recomendamos muito: profissionais éticos, dedicados e de muita qualidade. Hoje, a MEDINTENSIVA está fazendo todo o acompanhamento da esposa, Grace, e estamos bastante satisfeitos com os resultados que obtivemos."</p>
+        </div>
+
+        <!-- 4 -->
+        <div class="testimonial-card bg-white rounded-xl shadow-md p-6" data-aos="fade-up" data-aos-delay="300">
+          <div class="flex items-start mb-4">
+            <img src="https://i.postimg.cc/FFx24jxC/Whats-App-Image-2025-09-16-at-09-28-39.jpg" alt="Ilnahra Uchoa" class="w-16 h-16 rounded-full object-cover mr-4">
+            <div>
+              <h3 class="text-lg font-semibold text-slate-800">Ilnahra Uchoa</h3>
+              <p class="text-slate-600">enfermeira Hapvida</p>
+            </div>
+          </div>
+            <p class="text-slate-700 italic">"Há 3 anos, um trabalho que vai muito além da técnica. A rotina das enfermarias não é simples. O tempo é curto, as demandas são muitas, os casos são complexos e as emoções estão sempre à flor da pele. Nesse cenário desafiador, é fácil se perder no protocolo, na pressa, na burocracia. Mas há quem escolha, todos os dias, fazer diferente. Há 3 anos, tenho a honra de dividir essa jornada com a MEDINTENSIVA, que entende que a medicina, quando feita com acolhimento, é muito mais potente; que escutam com o olhar, que cuidam com respeito, que se doam com integridade. Uma equipe que não apenas passa visita — permanece presente. Como gerente de enfermagem, sei o quanto a parceria entre médico e equipe faz diferença na qualidade do cuidado. E é exatamente isso que encontramos nas condutas da MEDINTENSIVA: parceria, escuta ativa, troca verdadeira. Eles valorizam a equipe, caminham juntos e entendem que ninguém cuida sozinho. Agradeço por esses três anos de trabalho comprometido, ético e humano. Que venham mais dias, mais histórias e mais vidas transformadas pelo acolhimento que vocês oferecem — mesmo nas rotinas mais difíceis. Gratidão em nome da equipe de enfermagem. Seguimos juntos, com propósito."</p>
+        </div>
+
+        <!-- 5 -->
+        <div class="testimonial-card bg-white rounded-xl shadow-md p-6 md:col-span-2" data-aos="fade-up" data-aos-delay="400">
+          <div class="flex items-start mb-4">
+            <img src="https://i.postimg.cc/NMd7Nf1D/Whats-App-Image-2025-09-19-at-12-55-26.jpg" alt="Willian Cabral" class="w-16 h-16 rounded-full object-cover mr-4">
+            <div>
+              <h3 class="text-lg font-semibold text-slate-800">Willian Cabral</h3>
+              <p class="text-slate-600">Interno de Medicina — aluno e cliente do Dr. João Marcelo / MEDINTENSIVA</p>
+            </div>
+          </div>
+          <p class="text-slate-700 italic">"Sou aluno do Dr. João Marcelo e posso afirmar, com total convicção, que se trata de um profissional excepcional, tanto como médico quanto como professor. Sua didática clara, seu comprometimento com o ensino e sua capacidade de estimular o raciocínio clínico fazem dele uma referência para qualquer estudante de Medicina. Tive também a oportunidade de contratá-lo para acompanhar uma tia em uma situação clínica extremamente delicada. Pude, então, presenciar de perto sua habilidade diagnóstica, sua segurança nas condutas e, acima de tudo, seu olhar humano e atento ao paciente. O raciocínio clínico apurado do Dr. João Marcelo foi fundamental para a estabilização e melhora significativa do quadro da minha tia, que hoje se encontra em plena recuperação. É admirável ver um médico que alia tanto conhecimento técnico à sensibilidade no cuidado com o ser humano. Dr. João Marcelo é, sem dúvida, uma inspiração para mim e para tantos outros que têm o privilégio de aprender com ele ou serem cuidados por ele."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Notícias -->
+  <section id="noticias" class="section-padding bg-gray-50">
+    <div class="container mx-auto px-4 text-center">
+<h2 class="text-3xl md:text-4xl font-bold mb-8 text-slate-800">Notícias</h2>
+
+      <img src="https://th.bing.com/th/id/R.83c7e4b3757c15972cf3d0e5cee735c2?rik=ov9wBJnrJ7ruWA&pid=ImgRaw&r=0" 
+           alt="Logo AMIB" 
+           class="mx-auto mb-6 w-48 md:w-56 drop-shadow-lg rounded-lg bg-white p-4">
+
+      <p class="text-lg text-slate-600 max-w-2xl mx-auto mb-6">
+        Acompanhe as principais novidades, publicações científicas e conteúdos sobre Medicina Intensiva no site oficial da 
+        <span class="font-semibold text-[#242E46]">Associação de Medicina Intensiva Brasileira (AMIB)</span>.
+      </p>
+
+      <p class="text-base text-slate-500 max-w-2xl mx-auto mb-10">
+        A AMIB é referência nacional em ensino, pesquisa e atualização profissional nas áreas de terapia intensiva, emergência e cuidados críticos.
+      </p>
+      <a href="https://amib.org.br/" target="_blank" 
+         class="inline-block bg-[#242E46] text-white px-8 py-3 rounded-full font-semibold text-lg shadow-md hover:bg-[#1a2234] transition">
+         Acessar o site da AMIB
+      </a>
+</div>
+</section>
+<!-- FOOTER -->
+  <footer class="bg-white text-slate-800 py-12">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between">
+        <div class="md:w-1/2 mb-8 md:mb-0">
+          <!-- LOGO gigante no rodapé -->
+          <img src="https://i.postimg.cc/DwhM8qFN/Logo-MEDIntensiva-Cuidados-Hospitalares.png" alt="MEDINTENSIVA" class="h-32 md:h-48 lg:h-56 mb-6">
+</div>
+        <div class="md:w-1/2 grid grid-cols-2 gap-4">
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Navegação</h3>
+            <ul class="space-y-2">
+              <li><a href="#inicio" class="hover:text-blue-600">Início</a></li>
+              <li><a href="#nossa-historia" class="hover:text-blue-600">Nossa História</a></li>
+              <li><a href="#nosso-profissional" class="hover:text-blue-600">Nosso Profissional</a></li>
+              <li><a href="#areas-atuacao" class="hover:text-blue-600">Áreas de Atuação</a></li>
+              <li><a href="#galeria-fotos" class="hover:text-blue-600">Galeria de Fotos</a></li>
+              <li><a href="#galeria-videos" class="hover:text-blue-600">Galeria de Vídeos</a></li>
+              <li><a href="#tele-uti" class="hover:text-blue-600">Tele-UTI</a></li>
+              <li><a href="#depoimentos" class="hover:text-blue-600">Depoimentos</a></li>
+              <li><a href="#noticias" class="hover:text-blue-600">Notícias</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Contato</h3>
+            <ul class="space-y-2">
+              <li>
+                <a href="https://www.youtube.com/@MedIntensiva-u5y" target="_blank" class="hover:text-red-600 flex items-center">
+                  <i class="fab fa-youtube mr-2"></i> YouTube
+                </a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/medintensivahospitalar?igsh=MW94MWI2bHNjZ2x5Mg==" target="_blank" class="hover:text-pink-500 flex items-center">
+                  <i class="fab fa-instagram mr-2"></i> Instagram
+                </a>
+              </li>
+              <li>
+                <a href="https://wa.me/5584981166111" target="_blank" class="hover:text-green-600 flex items-center">
+                  <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+                </a>
+              </li>
+            </ul>
+          </div>
+</div>
+      </div>
+    <div class="border-t border-slate-200 mt-8 pt-8 text-center">
+<p>&copy; 2025 MEDINTENSIVA. Todos os direitos reservados.</p>
+        <p class="mt-2 text-lg">Contato: <span class="font-semibold">contato@medintensiva.com.br</span> | Telefone: <span class="font-semibold">(84) 98116-6111</span></p>
+        <p class="mt-2">Site desenvolvido pela X7</p>
+      </div>
+</div>
+  </footer>
+<script>
+    AOS.init({ duration: 800, once: true });
+    function toggleService(id){ document.getElementById(id).classList.toggle('hidden'); }
+    feather.replace();
+  </script>
+</body>
+</html>
